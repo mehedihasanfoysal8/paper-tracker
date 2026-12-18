@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Paper Tracker — Literature Review Workspace
+
+A minimal, dark/light-mode **Next.js + Tailwind CSS + Supabase** web application for tracking research papers, structured `Q1–Q9` (+ custom) reading summaries, datasets, checklists, and team audit logs.
+
+## Features
+
+- **Personal & Team Workspaces:** Automatic personal workspace on sign-up, plus team workspaces with 8-character invite codes and role-based access (`owner`, `editor`, `viewer`).
+- **Open Template Mode:** Publicly viewable template workspace with sample papers, datasets, and checklist items that signed-in users can clone.
+- **Structured Reading Summaries:** Built-in `Q1–Q9` prompts plus custom `Reading Questions` added via the Checklist tab, side-by-side paper comparison, and resizable detail drawer.
+- **Datasets & Fixed Checklist:** Relational dataset tracking and non-deletable predefined checklist items (`C1–C8`, `Q1–Q9`) with support for custom additions.
+- **Immutable Audit Log:** Postgres-triggered activity history tracking who added, updated, or removed papers, datasets, checklist items, and team members.
+- **CSV / TSV Import & Export:** Round-trip compatible with Google Sheets, plus Markdown literature review export.
+- **BYOK AI Q&A:** Optional browser-local (`localStorage`) API key support for OpenAI, Google Gemini, Anthropic, OpenRouter, or custom OpenAI-compatible endpoints.
 
 ## Getting Started
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and set your Supabase URL and publishable key:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
