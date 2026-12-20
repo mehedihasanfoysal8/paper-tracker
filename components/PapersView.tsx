@@ -408,7 +408,7 @@ export function PapersView({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search title, gap, dataset..."
+            placeholder="Search by paper title, gap, dataset, or assignee..."
             className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] pl-8 pr-8 py-1.5 text-xs focus:outline-none focus:border-neutral-500"
           />
           <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-[var(--border)] bg-[var(--bg-canvas)] px-1.5 py-0.2 text-[10px] font-mono text-[var(--fg-muted)]">

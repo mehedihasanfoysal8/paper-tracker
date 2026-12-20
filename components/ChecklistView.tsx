@@ -109,7 +109,7 @@ export function ChecklistView({
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="e.g. C9 or Q10"
+              placeholder="Enter code (e.g. C9 or Q10)"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-sm font-mono"
             />
           </div>
@@ -122,7 +122,7 @@ export function ChecklistView({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Short checklist heading"
+              placeholder="Enter checklist item title"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-sm"
             />
           </div>
@@ -134,7 +134,7 @@ export function ChecklistView({
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Detailed prompt or explanation"
+              placeholder="Enter prompt or explanation for this item"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-sm"
             />
           </div>

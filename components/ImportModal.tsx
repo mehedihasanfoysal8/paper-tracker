@@ -100,7 +100,7 @@ export function ImportModal({ onImport, onClose }: ImportModalProps) {
             rows={8}
             value={rawText}
             onChange={(e) => setRawText(e.target.value)}
-            placeholder="Paste spreadsheet rows here..."
+            placeholder="Paste CSV or TSV rows copied from Google Sheets here..."
             className="w-full rounded border border-[var(--border)] bg-[var(--bg)] p-3 text-xs font-mono focus:outline-none focus:border-neutral-500"
           />
 

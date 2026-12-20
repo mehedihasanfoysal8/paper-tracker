@@ -303,8 +303,8 @@ export function SearchPaperClient({
                   maxLength={4}
                   value={yearFrom}
                   onChange={(e) => setYearFrom(e.target.value)}
-                  placeholder="e.g. 2023"
-                  className="w-20 rounded border border-[var(--border)] bg-[var(--bg-canvas)] px-2 py-1 text-xs font-mono focus:outline-none focus:border-neutral-500"
+                  placeholder="YYYY (e.g. 2023)"
+                  className="w-24 rounded border border-[var(--border)] bg-[var(--bg-canvas)] px-2 py-1 text-xs font-mono focus:outline-none focus:border-neutral-500"
                 />
               </div>
             </div>

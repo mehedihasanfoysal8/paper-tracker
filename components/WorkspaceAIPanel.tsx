@@ -471,7 +471,7 @@ export function WorkspaceAIPanel({
                   void sendQuestion(input);
                 }
               }}
-              placeholder="Ask a follow-up question... (Enter to send, Shift+Enter for new line)"
+              placeholder="Ask a question about this workspace's papers... (Enter to send, Shift+Enter for new line)"
               className="flex-1 resize-none bg-transparent px-1.5 py-1 text-sm focus:outline-none"
             />
             <button

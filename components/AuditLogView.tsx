@@ -246,7 +246,7 @@ export function AuditLogView({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search user, item, details..."
+            placeholder="Search by user name, item title, or details..."
             className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-neutral-500"
           />
         </div>

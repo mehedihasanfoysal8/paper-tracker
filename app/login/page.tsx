@@ -77,7 +77,7 @@ async function LoginForm({
               id="full_name"
               name="full_name"
               type="text"
-              placeholder="e.g. Md Abdullah Al Mamun"
+              placeholder="Enter your full name"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
             />
           </div>
@@ -95,7 +95,7 @@ async function LoginForm({
             name="email"
             type="email"
             required
-            placeholder="researcher@example.com"
+            placeholder="Enter your email address"
             className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
           />
         </div>
@@ -113,7 +113,7 @@ async function LoginForm({
             type="password"
             required
             minLength={6}
-            placeholder="Minimum 6 characters"
+            placeholder="Enter your password (min. 6 characters)"
             className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
           />
         </div>

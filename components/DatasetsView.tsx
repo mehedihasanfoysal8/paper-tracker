@@ -94,7 +94,7 @@ export function DatasetsView({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. LIDC-IDRI"
+              placeholder="Enter dataset name (e.g. LIDC-IDRI)"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm focus:outline-none focus:border-neutral-500"
             />
           </div>
@@ -106,7 +106,7 @@ export function DatasetsView({
               type="url"
               value={link}
               onChange={(e) => setLink(e.target.value)}
-              placeholder="https://..."
+              placeholder="Enter dataset source URL (https://...)"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm focus:outline-none focus:border-neutral-500"
             />
           </div>
@@ -118,7 +118,7 @@ export function DatasetsView({
               type="text"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              placeholder="Size, license, class balance..."
+              placeholder="Enter dataset notes (size, license, class balance...)"
               className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm focus:outline-none focus:border-neutral-500"
             />
           </div>

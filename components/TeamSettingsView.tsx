@@ -123,7 +123,7 @@ export function TeamSettingsView({
                 required
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="e.g. XAI Lung Cancer Group"
+                placeholder="Enter workspace name (e.g. XAI Lung Cancer Group)"
                 className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm focus:outline-none focus:border-neutral-500"
               />
             </div>
@@ -182,7 +182,7 @@ export function TeamSettingsView({
               required
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-              placeholder="INVITE CODE (e.g. A1B2C3D4)"
+              placeholder="Enter 8-character invite code (e.g. A1B2C3D4)"
               className="flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm font-mono uppercase focus:outline-none focus:border-neutral-500"
             />
             <button
@@ -249,6 +249,7 @@ export function TeamSettingsView({
                 type="text"
                 value={renameText}
                 onChange={(e) => setRenameText(e.target.value)}
+                placeholder="Enter new workspace name"
                 className="rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs w-full sm:w-64"
               />
               <button

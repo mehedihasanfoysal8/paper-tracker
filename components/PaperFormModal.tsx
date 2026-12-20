@@ -262,7 +262,7 @@ export function PaperFormModal({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, title: e.target.value }))
                     }
-                    placeholder="e.g. Interpretable Lung Cancer Detection using Explainable AI Methods"
+                    placeholder="Enter the full paper title"
                     className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                   />
                 </div>
@@ -300,7 +300,7 @@ export function PaperFormModal({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, paper_link: e.target.value }))
                     }
-                    placeholder="https://..."
+                    placeholder="Enter paper URL or DOI link (https://...)"
                     className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                   />
                 </div>
@@ -374,7 +374,7 @@ export function PaperFormModal({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, used_dataset: e.target.value }))
                     }
-                    placeholder="e.g. Kaggle — Lung Cancer Detection"
+                    placeholder="Enter dataset name (e.g. Kaggle — Lung Cancer Detection)"
                     className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                   />
                 </div>
@@ -389,7 +389,7 @@ export function PaperFormModal({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, summary_repo: e.target.value }))
                     }
-                    placeholder="GitHub / Drive URL or TBA"
+                    placeholder="Enter summary repository URL or TBA"
                     className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                   />
                 </div>
@@ -404,7 +404,7 @@ export function PaperFormModal({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, remarks: e.target.value }))
                     }
-                    placeholder="Notes for team or follow-up"
+                    placeholder="Enter remarks or follow-up notes for your team"
                     className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                   />
                 </div>
@@ -419,7 +419,7 @@ export function PaperFormModal({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, research_gap: e.target.value }))
                     }
-                    placeholder="Key limitations, missing baselines, unaddressed research gaps..."
+                    placeholder="Describe key limitations, missing baselines, or research gaps..."
                     className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                   />
                 </div>
@@ -447,6 +447,7 @@ export function PaperFormModal({
                       onChange={(e) =>
                         setValues((v) => ({ ...v, [key]: e.target.value }))
                       }
+                      placeholder={`Enter your summary for ${code} (${label})...`}
                       className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                     />
                   </div>
@@ -477,6 +478,7 @@ export function PaperFormModal({
                           },
                         }))
                       }
+                      placeholder={`Enter your notes for ${cq.title}...`}
                       className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:border-neutral-500"
                     />
                   </div>

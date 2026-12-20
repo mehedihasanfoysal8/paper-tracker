@@ -202,7 +202,7 @@ export function AISettingsModal({
                 type="text"
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
-                placeholder={preset.defaultModel}
+                placeholder={`Enter model ID (e.g. ${preset.defaultModel})`}
                 required
                 className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm font-mono focus:outline-none focus:border-neutral-500"
               />
@@ -235,7 +235,7 @@ export function AISettingsModal({
                   type="url"
                   value={baseUrl}
                   onChange={(e) => setBaseUrl(e.target.value)}
-                  placeholder="https://api.groq.com/openai/v1"
+                  placeholder="Enter OpenAI-compatible Base URL (e.g. https://api.groq.com/openai/v1)"
                   required
                   className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm font-mono focus:outline-none focus:border-neutral-500"
                 />
@@ -263,7 +263,7 @@ export function AISettingsModal({
                 placeholder={
                   initialSettings.hasApiKey
                     ? `Saved (${initialSettings.keyPreview}) — leave blank to keep`
-                    : preset.placeholder
+                    : `Enter your API key (${preset.placeholder})`
                 }
                 className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm font-mono focus:outline-none focus:border-neutral-500"
               />
