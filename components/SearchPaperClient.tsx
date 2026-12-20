@@ -485,7 +485,7 @@ export function SearchPaperClient({
         </section>
       </main>
 
-      <Footer workspaceName={activeWorkspace.name} />
+      <Footer />
 
       {showAISettings && (
         <AISettingsModal

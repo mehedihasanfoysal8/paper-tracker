@@ -170,7 +170,7 @@ export function AskPageClient({
         </section>
       </main>
 
-      <Footer workspaceName={activeWorkspace.name} />
+      <Footer />
 
       {showAISettings && (
         <AISettingsModal

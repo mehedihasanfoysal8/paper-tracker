@@ -571,7 +571,7 @@ export function TrackerApp({
         )}
       </main>
 
-      <Footer workspaceName={activeWorkspace.name} showShortcuts />
+      <Footer />
 
       {selectedPaper && (
         <PaperDrawer
