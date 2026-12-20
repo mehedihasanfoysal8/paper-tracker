@@ -1,7 +1,14 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GoogleSignInButton } from '@/components/GoogleSignInButton';
 import { login, signup } from './actions';
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+  description:
+    'Sign in or register for Paper Tracker to manage personal and team literature review workspaces.',
+};
 
 async function LoginForm({
   searchParams,

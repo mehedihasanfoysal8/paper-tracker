@@ -1,6 +1,13 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { loadWorkspacePageContext } from '@/lib/workspace-loader';
 import { SearchPaperClient } from '@/components/SearchPaperClient';
+
+export const metadata: Metadata = {
+  title: 'Search Research Papers',
+  description:
+    'Search across 24 academic libraries including Google Scholar, ACM Digital Library, IEEE Xplore, arXiv, and Semantic Scholar.',
+};
 
 async function SearchPaperLoader({
   searchParams,

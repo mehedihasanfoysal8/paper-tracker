@@ -1,6 +1,13 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { ArrowLeft, ExternalLink, KeyRound, ShieldCheck } from 'lucide-react';
 import { Footer } from '@/components/Footer';
+
+export const metadata: Metadata = {
+  title: 'API Key Guide',
+  description:
+    'Step-by-step guide to creating personal AI API keys for Google Gemini, OpenAI, Anthropic Claude, OpenRouter, Groq, and DeepSeek.',
+};
 
 interface ProviderGuide {
   id: string;

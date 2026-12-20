@@ -1,5 +1,12 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
+
+export const metadata: Metadata = {
+  title: 'Ask AI',
+  description:
+    'Workspace-scoped streaming AI assistant grounded strictly in your personal or team research papers and datasets.',
+};
 import {
   AI_PROVIDER_PRESETS,
   DEFAULT_AI_SETTINGS,

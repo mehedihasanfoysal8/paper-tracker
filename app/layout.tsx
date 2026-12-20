@@ -10,9 +10,40 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Paper Tracker — Literature Review Workspace',
+  metadataBase: new URL('https://paper-tracker-dun.vercel.app'),
+  title: {
+    default: 'Paper Tracker — Literature Review Workspace',
+    template: '%s | Paper Tracker',
+  },
   description:
-    'Collaborative and personal research paper tracker with structured Q1–Q9 summaries, datasets, and reading checklists.',
+    'Collaborative and personal research paper tracker with structured Q1–Q9 summaries, linked datasets, fixed reading checklists, immutable audit logs, 24-library paper search, and workspace-scoped BYOK AI chat.',
+  keywords: [
+    'Paper Tracker',
+    'Literature Review',
+    'Research Paper Tracker',
+    'Academic Reading Checklist',
+    'BYOK AI Research Assistant',
+  ],
+  authors: [
+    {
+      name: 'Md. Mehedi Hasan Foysal',
+      url: 'https://github.com/mehedihasanfoysal8',
+    },
+  ],
+  openGraph: {
+    title: 'Paper Tracker — Literature Review Workspace',
+    description:
+      'Organize research papers, Q1–Q9 reading summaries, datasets, team audit logs, and workspace-scoped AI Q&A in one minimal workspace.',
+    url: 'https://paper-tracker-dun.vercel.app',
+    siteName: 'Paper Tracker',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Paper Tracker — Literature Review Workspace',
+    description:
+      'Minimal personal and team literature review tracker with Q1–Q9 summaries, datasets, audit logs, and BYOK AI.',
+  },
 };
 
 const themeInitScript = `
