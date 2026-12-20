@@ -233,7 +233,7 @@ export function PapersView({
 
       {/* Compact editorial stats strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <div className="pt-card rounded-xl px-4 py-3.5">
           <div className="text-[11px] uppercase tracking-wider text-[var(--fg-muted)] font-mono">
             Total Papers
           </div>
@@ -248,7 +248,7 @@ export function PapersView({
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <div className="pt-card rounded-xl px-4 py-3.5">
           <div className="text-[11px] uppercase tracking-wider text-[var(--fg-muted)] font-mono">
             Reviewed
           </div>
@@ -264,7 +264,7 @@ export function PapersView({
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <div className="pt-card rounded-xl px-4 py-3.5">
           <div className="text-[11px] uppercase tracking-wider text-[var(--fg-muted)] font-mono">
             In Reading
           </div>
@@ -278,7 +278,7 @@ export function PapersView({
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <div className="pt-card rounded-xl px-4 py-3.5">
           <div className="text-[11px] uppercase tracking-wider text-[var(--fg-muted)] font-mono">
             Notes Coverage
           </div>
@@ -478,7 +478,7 @@ export function PapersView({
 
       {/* Desktop Table View */}
       {viewMode === 'table' && (
-        <div className="hidden md:block rounded-lg border border-[var(--border)] overflow-x-auto bg-[var(--bg)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <div className="hidden md:block pt-card rounded-xl overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]">
@@ -652,7 +652,7 @@ export function PapersView({
             return (
               <div
                 key={paper.id}
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors flex flex-col justify-between"
+                className="pt-card rounded-xl p-4 space-y-3 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">

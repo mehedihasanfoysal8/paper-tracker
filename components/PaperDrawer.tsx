@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   Check,
@@ -14,21 +15,25 @@ import {
 } from 'lucide-react';
 import { exportPapersToMarkdown } from '@/lib/csv';
 import {
-  AISettings,
+  AISettingsSummary,
   ChecklistItem,
   Paper,
   Q_FIELDS,
   READING_STATUS_OPTIONS,
   ReadingStatus,
+  WorkspaceKind,
   getCustomReadingQuestions,
 } from '@/lib/types';
 import { WorkspaceAIPanel } from './WorkspaceAIPanel';
 
 interface PaperDrawerProps {
   paper: Paper;
+  workspaceId: string;
+  workspaceKind: WorkspaceKind;
+  isSignedIn: boolean;
   checklist: ChecklistItem[];
   canEdit: boolean;
-  aiSettings: AISettings;
+  aiSettings: AISettingsSummary;
   onOpenAISettings: () => void;
   onToggleChecklist: (paper: Paper, itemId: string) => void;
   onQuickStatusChange?: (paperId: string, status: ReadingStatus) => void;
@@ -64,6 +69,9 @@ function getWidthServerSnapshot(): number {
 
 export function PaperDrawer({
   paper,
+  workspaceId,
+  workspaceKind,
+  isSignedIn,
   checklist,
   canEdit,
   aiSettings,
@@ -325,21 +333,27 @@ export function PaperDrawer({
           >
             Writing Checklist ({checkedSet.size}/{writingItems.length})
           </button>
-          <button
-            type="button"
-            onClick={() => setTab('ai')}
-            className={`inline-flex items-center gap-1 py-2.5 border-b-2 cursor-pointer ${
-              tab === 'ai'
-                ? 'border-neutral-900 dark:border-neutral-100 text-[var(--fg)]'
-                : 'border-transparent text-[var(--fg-muted)]'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Ask AI</span>
-          </button>
+          {workspaceKind !== 'template' && (
+            <button
+              type="button"
+              onClick={() => setTab('ai')}
+              className={`inline-flex items-center gap-1 py-2.5 border-b-2 cursor-pointer ${
+                tab === 'ai'
+                  ? 'border-neutral-900 dark:border-neutral-100 text-[var(--fg)]'
+                  : 'border-transparent text-[var(--fg-muted)]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Ask AI</span>
+            </button>
+          )}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <div
+          className={`flex-1 min-h-0 p-4 sm:p-5 ${
+            tab === 'ai' ? 'flex flex-col' : 'overflow-y-auto space-y-5'
+          }`}
+        >
           {tab === 'summary' && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs rounded border border-[var(--border)] bg-[var(--bg-subtle)] p-3.5">
@@ -534,15 +548,33 @@ export function PaperDrawer({
             </div>
           )}
 
-          {tab === 'ai' && (
-            <WorkspaceAIPanel
-              inline
-              papers={[paper]}
-              checklist={checklist}
-              scopeTitle={paper.title}
-              aiSettings={aiSettings}
-              onOpenSettings={onOpenAISettings}
-            />
+          {tab === 'ai' && workspaceKind !== 'template' && (
+            <div className="h-full flex flex-col min-h-0 gap-2">
+              <div className="flex justify-end shrink-0">
+                <Link
+                  href={`/ask?ws=${encodeURIComponent(
+                    workspaceId
+                  )}&paper=${encodeURIComponent(paper.id)}`}
+                  className="inline-flex items-center gap-1 text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline"
+                >
+                  <span>Open Full Page</span>
+                  <ExternalLink className="w-3 h-3" />
+                </Link>
+              </div>
+              <div className="flex-1 min-h-0">
+                <WorkspaceAIPanel
+                  inline
+                  workspaceId={workspaceId}
+                  workspaceKind={workspaceKind}
+                  paperId={paper.id}
+                  paperCount={1}
+                  scopeTitle={paper.title}
+                  isSignedIn={isSignedIn}
+                  aiSettings={aiSettings}
+                  onOpenSettings={onOpenAISettings}
+                />
+              </div>
+            </div>
           )}
         </div>
       </div>

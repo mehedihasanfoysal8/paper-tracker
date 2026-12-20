@@ -101,7 +101,7 @@ export function TeamSettingsView({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5 space-y-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <section className="pt-card rounded-xl p-4 sm:p-5 space-y-4">
           <h2 className="text-sm font-semibold">Create New Workspace</h2>
           <form
             onSubmit={(e) => {
@@ -161,7 +161,7 @@ export function TeamSettingsView({
           </form>
         </section>
 
-        <section className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5 space-y-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <section className="pt-card rounded-xl p-4 sm:p-5 space-y-4">
           <h2 className="text-sm font-semibold">Join a Team Workspace</h2>
           <p className="text-xs text-[var(--fg-muted)]">
             Enter an 8-character team invite code shared by a teammate.
@@ -206,7 +206,7 @@ export function TeamSettingsView({
       </div>
 
       {activeWorkspace.kind !== 'template' && (
-        <section className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5 space-y-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <section className="pt-card rounded-xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold">

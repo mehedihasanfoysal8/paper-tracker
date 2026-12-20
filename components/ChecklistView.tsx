@@ -158,7 +158,7 @@ export function ChecklistView({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="rounded-lg border border-[var(--border)] bg-[var(--bg)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none overflow-hidden">
+        <section className="pt-card rounded-xl overflow-hidden">
           <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
               Things to Consider While Writing a Paper Summary
@@ -205,7 +205,7 @@ export function ChecklistView({
           </ul>
         </section>
 
-        <section className="rounded-lg border border-[var(--border)] bg-[var(--bg)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none overflow-hidden">
+        <section className="pt-card rounded-xl overflow-hidden">
           <div className="px-4 py-3 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
               Answers to Look For During Paper Reading (Q1–Q9)

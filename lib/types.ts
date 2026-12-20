@@ -119,11 +119,12 @@ export type AIProviderId =
   | 'openrouter'
   | 'custom';
 
-export interface AISettings {
+export interface AISettingsSummary {
   provider: AIProviderId;
   model: string;
-  apiKey: string;
-  baseUrl?: string;
+  baseUrl: string;
+  hasApiKey: boolean;
+  keyPreview: string;
 }
 
 export const Q_FIELDS: ReadonlyArray<{

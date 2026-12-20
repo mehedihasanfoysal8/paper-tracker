@@ -1,6 +1,9 @@
 import { Suspense } from 'react';
 import { createClient } from '@/lib/supabase/server';
+import { AI_PROVIDER_PRESETS, DEFAULT_AI_SETTINGS, maskApiKey } from '@/lib/ai';
 import {
+  AIProviderId,
+  AISettingsSummary,
   AuditLog,
   ChecklistItem,
   Dataset,
@@ -9,11 +12,20 @@ import {
   WorkspaceMember,
 } from '@/lib/types';
 import { TrackerApp } from '@/components/TrackerApp';
+import { type ActiveTab } from '@/components/TopNav';
+
+const VALID_TABS = new Set<ActiveTab>([
+  'papers',
+  'datasets',
+  'checklist',
+  'audit',
+  'team',
+]);
 
 async function TrackerLoader({
   searchParams,
 }: {
-  searchParams: Promise<{ ws?: string }>;
+  searchParams: Promise<{ ws?: string; tab?: string }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -49,7 +61,7 @@ async function TrackerLoader({
     );
   }
 
-  const [papersRes, datasetsRes, checklistRes, membersRes, auditRes, profileRes] =
+  const [papersRes, datasetsRes, checklistRes, membersRes, auditRes, profileRes, aiSettingsRes] =
     await Promise.all([
       supabase
         .from('papers')
@@ -88,14 +100,53 @@ async function TrackerLoader({
             .eq('id', user.id)
             .maybeSingle()
         : Promise.resolve({ data: null }),
+      user
+        ? supabase
+            .from('user_ai_settings')
+            .select('provider, model, base_url, api_key')
+            .eq('user_id', user.id)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
     ]);
 
-  const userName =
-    profileRes.data?.display_name || user?.email?.split('@')[0] || '';
+  const userName = (
+    profileRes.data?.display_name ||
+    (user?.user_metadata?.full_name as string | undefined) ||
+    (user?.user_metadata?.name as string | undefined) ||
+    ''
+  ).trim();
+
+  const userAvatarUrl =
+    (user?.user_metadata?.avatar_url as string | undefined) ||
+    (user?.user_metadata?.picture as string | undefined) ||
+    null;
+
+  const aiRow = aiSettingsRes.data;
+  const aiProvider = (
+    aiRow?.provider && aiRow.provider in AI_PROVIDER_PRESETS
+      ? aiRow.provider
+      : DEFAULT_AI_SETTINGS.provider
+  ) as AIProviderId;
+
+  const initialAISettings: AISettingsSummary = aiRow
+    ? {
+        provider: aiProvider,
+        model: aiRow.model || AI_PROVIDER_PRESETS[aiProvider].defaultModel,
+        baseUrl: aiRow.base_url || '',
+        hasApiKey: Boolean(aiRow.api_key?.trim()),
+        keyPreview: maskApiKey(aiRow.api_key),
+      }
+    : DEFAULT_AI_SETTINGS;
+
+  const initialTab: ActiveTab =
+    params.tab && VALID_TABS.has(params.tab as ActiveTab)
+      ? (params.tab as ActiveTab)
+      : 'papers';
 
   return (
     <TrackerApp
       key={activeWorkspace.id}
+      initialTab={initialTab}
       initialWorkspaces={workspaces}
       initialActiveWorkspace={activeWorkspace}
       initialPapers={(papersRes.data ?? []) as Paper[]}
@@ -103,9 +154,11 @@ async function TrackerLoader({
       initialChecklist={(checklistRes.data ?? []) as ChecklistItem[]}
       initialMembers={(membersRes.data ?? []) as WorkspaceMember[]}
       initialAuditLogs={(auditRes.data ?? []) as AuditLog[]}
+      initialAISettings={initialAISettings}
       currentUserId={user?.id ?? null}
       currentUserEmail={user?.email ?? null}
       currentUserName={userName}
+      currentUserAvatarUrl={userAvatarUrl}
     />
   );
 }
@@ -113,7 +166,7 @@ async function TrackerLoader({
 export default function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ ws?: string }>;
+  searchParams: Promise<{ ws?: string; tab?: string }>;
 }) {
   return (
     <Suspense

@@ -141,7 +141,7 @@ export function DatasetsView({
         </form>
       )}
 
-      <div className="hidden md:block rounded-lg border border-[var(--border)] overflow-x-auto bg-[var(--bg)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none">
+      <div className="hidden md:block pt-card rounded-xl overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)]">

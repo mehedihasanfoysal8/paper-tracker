@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { loadAISettings, saveAISettings } from '@/lib/ai';
 import { ImportedPaperPayload } from '@/lib/csv';
 import {
-  AISettings,
+  AISettingsSummary,
   AuditLog,
   ChecklistItem,
   Dataset,
@@ -25,11 +25,11 @@ import { ChecklistView } from './ChecklistView';
 import { AuditLogView } from './AuditLogView';
 import { TeamSettingsView } from './TeamSettingsView';
 import { AISettingsModal } from './AISettingsModal';
-import { WorkspaceAIPanel } from './WorkspaceAIPanel';
 import { CompareModal } from './CompareModal';
 import { ImportModal } from './ImportModal';
 
 interface TrackerAppProps {
+  initialTab?: ActiveTab;
   initialWorkspaces: Workspace[];
   initialActiveWorkspace: Workspace;
   initialPapers: Paper[];
@@ -37,12 +37,15 @@ interface TrackerAppProps {
   initialChecklist: ChecklistItem[];
   initialMembers: WorkspaceMember[];
   initialAuditLogs: AuditLog[];
+  initialAISettings: AISettingsSummary;
   currentUserId: string | null;
   currentUserEmail: string | null;
   currentUserName: string;
+  currentUserAvatarUrl: string | null;
 }
 
 export function TrackerApp({
+  initialTab = 'papers',
   initialWorkspaces,
   initialActiveWorkspace,
   initialPapers,
@@ -50,9 +53,11 @@ export function TrackerApp({
   initialChecklist,
   initialMembers,
   initialAuditLogs,
+  initialAISettings,
   currentUserId,
   currentUserEmail,
   currentUserName,
+  currentUserAvatarUrl,
 }: TrackerAppProps) {
   const router = useRouter();
   const supabase = createClient();
@@ -68,7 +73,7 @@ export function TrackerApp({
   const [members, setMembers] = useState<WorkspaceMember[]>(initialMembers);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>(initialAuditLogs);
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('papers');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
   const [datasetFilter, setDatasetFilter] = useState('');
   const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
   const [editingPaper, setEditingPaper] = useState<Paper | null>(null);
@@ -76,24 +81,9 @@ export function TrackerApp({
   const [showImport, setShowImport] = useState(false);
   const [comparePapers, setComparePapers] = useState<Paper[] | null>(null);
   const [showAISettings, setShowAISettings] = useState(false);
-  const [showWorkspaceAI, setShowWorkspaceAI] = useState(false);
-  const [aiSettingsVersion, setAiSettingsVersion] = useState(0);
+  const [aiSettings, setAiSettings] =
+    useState<AISettingsSummary>(initialAISettings);
   const [toast, setToast] = useState<string | null>(null);
-
-  const isClient = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-
-  const aiSettings: AISettings = isClient
-    ? (void aiSettingsVersion, loadAISettings())
-    : {
-        provider: 'openai',
-        model: 'gpt-4o-mini',
-        apiKey: '',
-        baseUrl: '',
-      };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -105,6 +95,10 @@ export function TrackerApp({
     Boolean(currentUserId) &&
     activeWorkspace.kind !== 'template' &&
     (myMembership?.role === 'owner' || myMembership?.role === 'editor');
+  const canDeleteAuditLogs =
+    Boolean(currentUserId) &&
+    activeWorkspace.kind !== 'template' &&
+    activeWorkspace.owner_id === currentUserId;
 
   const refreshMembers = async () => {
     if (!currentUserId || activeWorkspace.kind === 'template') return;
@@ -129,6 +123,34 @@ export function TrackerApp({
     if (data) {
       setAuditLogs(data as AuditLog[]);
     }
+  };
+
+  const handleDeleteAuditLog = async (logId: string) => {
+    if (!canDeleteAuditLogs) return;
+    const { error } = await supabase
+      .from('audit_logs')
+      .delete()
+      .eq('id', logId);
+    if (error) {
+      showToast(error.message);
+      return;
+    }
+    setAuditLogs((prev) => prev.filter((l) => l.id !== logId));
+    showToast('Audit log entry deleted.');
+  };
+
+  const handleClearAllAuditLogs = async () => {
+    if (!canDeleteAuditLogs) return;
+    const { error } = await supabase
+      .from('audit_logs')
+      .delete()
+      .eq('workspace_id', activeWorkspace.id);
+    if (error) {
+      showToast(error.message);
+      return;
+    }
+    setAuditLogs([]);
+    showToast('All audit logs cleared.');
   };
 
   const handleSelectWorkspace = (wsId: string) => {
@@ -468,9 +490,10 @@ export function TrackerApp({
           if (tab === 'audit') void refreshAuditLogs();
         }}
         userEmail={currentUserEmail}
-        hasApiKey={Boolean(aiSettings.apiKey)}
+        userName={currentUserName}
+        userAvatarUrl={currentUserAvatarUrl}
+        hasApiKey={aiSettings.hasApiKey}
         onOpenAISettings={() => setShowAISettings(true)}
-        onOpenWorkspaceAI={() => setShowWorkspaceAI(true)}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 min-w-0">
@@ -524,7 +547,10 @@ export function TrackerApp({
             workspace={activeWorkspace}
             logs={auditLogs}
             isSignedIn={Boolean(currentUserId)}
+            canDeleteLogs={canDeleteAuditLogs}
             onRefresh={refreshAuditLogs}
+            onDeleteLog={handleDeleteAuditLog}
+            onClearAllLogs={handleClearAllAuditLogs}
           />
         )}
 
@@ -550,15 +576,26 @@ export function TrackerApp({
           <span className="font-mono">
             Paper Tracker · {activeWorkspace.name}
           </span>
-          <span className="hidden sm:inline font-mono">
-            Press <kbd className="rounded border border-[var(--border)] px-1">/</kbd> to search · <kbd className="rounded border border-[var(--border)] px-1">Esc</kbd> to close panels
-          </span>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/api-guide"
+              className="font-mono underline hover:text-[var(--fg)]"
+            >
+              API Key Guide
+            </Link>
+            <span className="hidden sm:inline font-mono">
+              Press <kbd className="rounded border border-[var(--border)] px-1">/</kbd> to search · <kbd className="rounded border border-[var(--border)] px-1">Esc</kbd> to close panels
+            </span>
+          </div>
         </div>
       </footer>
 
       {selectedPaper && (
         <PaperDrawer
           paper={selectedPaper}
+          workspaceId={activeWorkspace.id}
+          workspaceKind={activeWorkspace.kind}
+          isSignedIn={Boolean(currentUserId)}
           checklist={checklist}
           canEdit={canEdit}
           aiSettings={aiSettings}
@@ -608,27 +645,16 @@ export function TrackerApp({
       {showAISettings && (
         <AISettingsModal
           initialSettings={aiSettings}
-          onSave={(next) => {
-            saveAISettings(next);
-            setAiSettingsVersion((v) => v + 1);
+          isSignedIn={Boolean(currentUserId)}
+          onSaved={(next) => {
+            setAiSettings(next);
             showToast(
-              next.apiKey
-                ? 'Personal AI API key saved in browser.'
+              next.hasApiKey
+                ? 'Personal AI API key saved in your account.'
                 : 'AI API key cleared.'
             );
           }}
           onClose={() => setShowAISettings(false)}
-        />
-      )}
-
-      {showWorkspaceAI && (
-        <WorkspaceAIPanel
-          papers={papers}
-          checklist={checklist}
-          scopeTitle={activeWorkspace.name}
-          aiSettings={aiSettings}
-          onOpenSettings={() => setShowAISettings(true)}
-          onClose={() => setShowWorkspaceAI(false)}
         />
       )}
 
