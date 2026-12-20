@@ -19,6 +19,7 @@ import {
 import { AISettingsSummary, Workspace } from '@/lib/types';
 import { TopNav, ActiveTab } from './TopNav';
 import { AISettingsModal } from './AISettingsModal';
+import { Footer } from './Footer';
 
 interface SearchPaperClientProps {
   workspaces: Workspace[];
@@ -483,6 +484,8 @@ export function SearchPaperClient({
           </div>
         </section>
       </main>
+
+      <Footer workspaceName={activeWorkspace.name} />
 
       {showAISettings && (
         <AISettingsModal

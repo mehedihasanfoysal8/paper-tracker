@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, KeyRound, ShieldCheck } from 'lucide-react';
+import { Footer } from '@/components/Footer';
 
 interface ProviderGuide {
   id: string;
@@ -93,7 +94,7 @@ const PROVIDER_GUIDES: ProviderGuide[] = [
 
 export default function ApiGuidePage() {
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--fg)]">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--fg)]">
       <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <Link
@@ -213,6 +214,7 @@ export default function ApiGuidePage() {
           ))}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

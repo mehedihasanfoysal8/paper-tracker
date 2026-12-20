@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { ImportedPaperPayload } from '@/lib/csv';
@@ -27,6 +26,7 @@ import { TeamSettingsView } from './TeamSettingsView';
 import { AISettingsModal } from './AISettingsModal';
 import { CompareModal } from './CompareModal';
 import { ImportModal } from './ImportModal';
+import { Footer } from './Footer';
 
 interface TrackerAppProps {
   initialTab?: ActiveTab;
@@ -571,24 +571,7 @@ export function TrackerApp({
         )}
       </main>
 
-      <footer className="border-t border-[var(--border)] bg-[var(--bg)]/60">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--fg-muted)]">
-          <span className="font-mono">
-            Paper Tracker · {activeWorkspace.name}
-          </span>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/api-guide"
-              className="font-mono underline hover:text-[var(--fg)]"
-            >
-              API Key Guide
-            </Link>
-            <span className="hidden sm:inline font-mono">
-              Press <kbd className="rounded border border-[var(--border)] px-1">/</kbd> to search · <kbd className="rounded border border-[var(--border)] px-1">Esc</kbd> to close panels
-            </span>
-          </div>
-        </div>
-      </footer>
+      <Footer workspaceName={activeWorkspace.name} showShortcuts />
 
       {selectedPaper && (
         <PaperDrawer

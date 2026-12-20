@@ -8,6 +8,7 @@ import { AISettingsSummary, Paper, Workspace } from '@/lib/types';
 import { TopNav, ActiveTab } from './TopNav';
 import { WorkspaceAIPanel } from './WorkspaceAIPanel';
 import { AISettingsModal } from './AISettingsModal';
+import { Footer } from './Footer';
 
 interface AskPageClientProps {
   workspaces: Workspace[];
@@ -168,6 +169,8 @@ export function AskPageClient({
           />
         </section>
       </main>
+
+      <Footer workspaceName={activeWorkspace.name} />
 
       {showAISettings && (
         <AISettingsModal
